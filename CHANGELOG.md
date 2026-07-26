@@ -13,6 +13,11 @@
 
 ### Added
 
+- Supabase CLI を devDependency として追加し、`supabase init` / `supabase link`
+  を実行して検証用プロジェクトとリンク。`supabase gen types typescript --linked`
+  で `src/types/database.ts` を生成結果に置き換え（`docs/SETUP.md` §8）。
+  まだテーブルを作成していないため、現時点では空スキーマの型のみ。
+
 ### Changed
 
 ### Fixed
