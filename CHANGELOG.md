@@ -20,6 +20,12 @@
 
 ### Changed
 
+- `CLAUDE.md` §3 に「ブランチ保護の方式」を追加し、`main` / `develop` の保護を
+  GitHub の Branch protection rules / Rulesets ではなく運用ルールのみで担保する
+  方針に変更。
+- `docs/SETUP.md` §2 のブランチ保護ルール設定手順を削除し、上記方針に合わせて
+  Pull Request 運用・CI が保護ルールなしでも機能する旨に修正。
+
 ### Fixed
 
 ---
