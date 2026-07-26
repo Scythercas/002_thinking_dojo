@@ -9,11 +9,18 @@
 
 ## 対応必須（リリース前に解消すること）
 
-- [ ] 例: パスワードリセット画面が未実装（2026-01-01）
+- [ ] GitHub Actions の Variables（`PROD_SUPABASE_URL` / `PROD_SUPABASE_ANON_KEY` /
+      `DEV_SUPABASE_URL` / `DEV_SUPABASE_ANON_KEY`）が未設定。設定しないまま push すると
+      `deploy.yml` が空の接続情報でビルドしてしまう（`docs/SETUP.md` §5）（2026-07-26）
+- [ ] Supabase の Authentication > URL Configuration（Site URL / Redirect URLs）が
+      設定済みか未確認。本番・検証両方のオリジンの登録が必要（`docs/SETUP.md` §4-A）（2026-07-26）
 
 ## 対応したい（優先度中）
 
-- [ ] 例: 一覧のページネーションが未実装（2026-01-01）
+- [ ] Supabase CLI 未導入のため `supabase gen types typescript` が実行できず、
+      `src/types/database.ts` がプレースホルダ型のまま（`docs/SETUP.md` §8）（2026-07-26）
+- [ ] `supabase/` ディレクトリ（`supabase init`）が未作成。マイグレーション管理を
+      始める際に必要（2026-07-26）
 
 ## 検討中 / 保留
 
