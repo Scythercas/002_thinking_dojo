@@ -17,11 +17,6 @@
 
 ## 対応したい（優先度中）
 
-- [ ] Supabase CLI 未導入のため `supabase gen types typescript` が実行できず、
-      `src/types/database.ts` がプレースホルダ型のまま（`docs/SETUP.md` §8）（2026-07-26）
-- [ ] `supabase/` ディレクトリ（`supabase init`）が未作成。マイグレーション管理を
-      始める際に必要（2026-07-26）
-
 ## 検討中 / 保留
 
 - [ ] 例: ダークモード対応の可否（2026-01-01）
