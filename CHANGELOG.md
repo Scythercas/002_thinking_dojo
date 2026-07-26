@@ -13,6 +13,13 @@
 
 ### Added
 
+- 「思考道場」アプリ本体を実装。問題解決思考の6ステップ（題・的・差・因・策・結）を
+  順に解放しながら記述し、AIコーチが具体性・論理性・網羅性・深さの4軸で採点、
+  最終ステップ通過後はプロセス全体の総評モードに切り替わる。バックエンドは
+  Supabase Edge Function（`supabase/functions/coach`）が Anthropic API
+  （`claude-sonnet-5`）へのプロキシとして機能し、APIキーはフロントエンドに
+  一切露出しない構成にした。実際にデプロイし、Anthropic APIへの実リクエストで
+  pass/revise 双方の判定と最終総評が正しく返ることを確認済み。
 - Supabase CLI を devDependency として追加し、`supabase init` / `supabase link`
   を実行して検証用プロジェクトとリンク。`supabase gen types typescript --linked`
   で `src/types/database.ts` を生成結果に置き換え（`docs/SETUP.md` §8）。

@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+@theme {
+  --color-washi: #f2ece0;
+  --color-washi-line: #cabfa4;
+  --color-ink: #2b2620;
+  --color-hanko: #a63a2e;
+  --color-pass: #3f6b4a;
+  --color-pass-ink: #2c4d34;
+  --color-revise: #b8842c;
+  --color-revise-ink: #8a5f16;
+
+  --font-mincho: 'Shippori Mincho', 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', serif;
+  --font-gothic: 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+}
+
+body {
+  background-color: var(--color-washi);
+  background-image:
+    linear-gradient(rgba(43, 38, 32, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(43, 38, 32, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--color-ink);
+  font-family: var(--font-gothic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
