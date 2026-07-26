@@ -9,9 +9,6 @@
 
 ## 対応必須（リリース前に解消すること）
 
-- [ ] Supabase の Authentication > URL Configuration（Site URL / Redirect URLs）が
-      設定済みか未確認。本番・検証両方のオリジンの登録が必要（`docs/SETUP.md` §4-A）（2026-07-26）
-
 ## 対応したい（優先度中）
 
 ## 検討中 / 保留
