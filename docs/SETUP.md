@@ -29,22 +29,12 @@ git config --global init.defaultBranch main
    コピーされず、`deploy.yml` が初回 push で失敗する（気づかず単体で `main` のみ作った
    場合は、手順2で改めて `develop` を作成すること）。
 2. `develop` ブランチが存在しない場合のみ、`main` から作成して push
-3. Settings > Branches で `main` と `develop` にブランチ保護ルール（Add branch
-   protection rule）を追加する。「Branch name pattern」に `main` を入力し
-   （`develop` の分は同じ手順をもう一度繰り返して別ルールとして追加する）、以下を設定する。
-   - **Require a pull request before merging** をオン
-   - **Require status checks to pass before merging** をオン
-     - ただしこの時点では検索欄が **「No required checks」「No checks have been
-       added」となり `CI / verify` を選べない。これは正常。** GitHub は
-       そのリポジトリで一度も実行されたことのないチェックを候補に出さないため。
-       先にこの保護ルールを **`CI / verify` の選択なしのまま一旦保存**し、
-       手順6・7を終えて適当な `feature/xxx` ブランチから `develop` 宛に
-       Pull Request を1つ出して CI を1回走らせる。その後この画面に戻り、
-       検索欄に `verify` と入力すると `CI / verify` が選べるようになるので選択する。
-   - 画面をさらに下までスクロールし、以下を確認する（「Require status checks」の
-     チェック欄のすぐ下には出てこないので見落としやすい）。
-     - **Allow force pushes: チェックを入れない**（＝force push 禁止のまま）
-     - **Allow deletions: チェックを入れない**（＝削除禁止のまま）
+3. `main` / `develop` に GitHub の Branch protection rules / Rulesets は
+   **設定しない。** 保護は運用ルールのみで担保する方針（`CLAUDE.md` §3
+   「ブランチ保護の方式」参照）。Settings > Rules / Branches の画面で
+   ルールセットの作成を始めていても、Create せずに離脱してよい。
+   Pull Request 運用や CI（`ci.yml`）はこの設定の有無に関係なく機能する。
+   `feature/xxx` → `develop` の Pull Request を出せば通常どおり CI が走る。
 
 ---
 
